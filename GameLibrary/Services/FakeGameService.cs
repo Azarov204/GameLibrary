@@ -14,7 +14,7 @@ public class FakeGameService : IGameService
             {
                 Id = "1",
                 Name = "Assassin's Creed III",
-                ExecutablePath = @"C:\Games\AssassinsCreed3\AC3SP.exe",
+                ExecutablePath = @"C:\Program Files (x86)\Steam\steamapps\common\Cookie Clicker\Cookie Clicker.exe",
                 InstallDirectory = @"C:\Games\AssassinsCreed3",
                 Platform = GamePlatform.EaApp,
                 Image = "ac3.png",
@@ -30,7 +30,7 @@ public class FakeGameService : IGameService
             {
                 Id = "2",
                 Name = "Counter-Strike 2",
-                ExecutablePath = @"C:\Games\CounterStrike2\cs2.exe",
+                ExecutablePath = @"",
                 InstallDirectory = @"C:\Games\CounterStrike2",
                 Platform = GamePlatform.Steam,
                 Image = "cs2.png",
