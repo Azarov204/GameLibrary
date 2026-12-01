@@ -1,5 +1,5 @@
 ﻿using GameLibrary.Models;
-using System;
+using System.Globalization;
 
 namespace GameLibrary.ViewModels
 {
@@ -8,6 +8,9 @@ namespace GameLibrary.ViewModels
         public Game Game { get; }
 
         public string? HeroImageUri => Game.HeroImageUri;
+
+        public string ReleaseDateDisplay =>
+            Game.ReleaseDate?.ToString("MMM d, yyyy", CultureInfo.InvariantCulture) ?? "Unknown";
 
         public string PlayTimeDisplay => makePlayTimeDisplay();
 

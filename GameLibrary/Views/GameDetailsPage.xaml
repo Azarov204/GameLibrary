@@ -57,19 +57,27 @@
                         FontWeight="SemiBold"
                         TextWrapping="Wrap" />
 
-                    <TextBlock
-                        Text="{Binding Game.Description}"
-                        TextWrapping="Wrap"
-                        FontSize="16" />
-
-                    <TextBlock Text="{Binding Game.Developer}" />
-                    <TextBlock Text="{Binding Game.Platform}" />
-                    <TextBlock Text="{Binding Game.ReleaseDate}" />
-                    <TextBlock Text="{Binding PlayTimeDisplay}" />
-
-                    <TextBlock
-                        Text="{Binding Game.InstallDirectory}"
-                        TextWrapping="Wrap" />
+                    <TextBlock TextWrapping="Wrap" FontSize="16">
+                        <Run Text="Description: " FontWeight="SemiBold" /><Run Text="{Binding Game.Description}" />
+                    </TextBlock>
+                    <TextBlock TextWrapping="Wrap">
+                        <Run Text="Developer: " FontWeight="SemiBold" /><Run Text="{Binding Game.Developer}" />
+                    </TextBlock>
+                    <TextBlock>
+                        <Run Text="Platform: " FontWeight="SemiBold" /><Run Text="{Binding Game.Platform}" />
+                    </TextBlock>
+                    <TextBlock>
+                        <Run Text="Release Date: " FontWeight="SemiBold" /><Run Text="{Binding ReleaseDateDisplay}" />
+                    </TextBlock>
+                    <TextBlock>
+                        <Run Text="Play Time: " FontWeight="SemiBold" /><Run Text="{Binding PlayTimeDisplay}" />
+                    </TextBlock>
+                    <TextBlock>
+                        <Run Text="Last Played: " FontWeight="SemiBold" /><Run Text="{Binding Game.LastPlayed}" />
+                    </TextBlock>
+                    <TextBlock TextWrapping="Wrap">
+                        <Run Text="Install Directory: " FontWeight="SemiBold" /><Run Text="{Binding Game.InstallDirectory}" />
+                    </TextBlock>
 
                 </StackPanel>
             </Grid>

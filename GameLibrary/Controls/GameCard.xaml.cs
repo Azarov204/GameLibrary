@@ -3,61 +3,60 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using System;
 
-namespace GameLibrary.Controls
+namespace GameLibrary.Controls;
+
+public sealed partial class GameCard : UserControl
 {
-    public sealed partial class GameCard : UserControl
+    public GameCard()
     {
-        public GameCard()
-        {
-            InitializeComponent();
-        }
+        InitializeComponent();
+    }
 
-        public Game? GameItem
-        {
-            get => (Game?)GetValue(GameItemProperty);
-            set => SetValue(GameItemProperty, value);
-        }
+    public Game? GameItem
+    {
+        get => (Game?)GetValue(GameItemProperty);
+        set => SetValue(GameItemProperty, value);
+    }
 
-        public static readonly DependencyProperty GameItemProperty = 
-            DependencyProperty.Register(
-                nameof(GameItem),
-                typeof(Game),
-                typeof(GameCard),
-                new PropertyMetadata(null));
+    public static readonly DependencyProperty GameItemProperty = 
+        DependencyProperty.Register(
+            nameof(GameItem),
+            typeof(Game),
+            typeof(GameCard),
+            new PropertyMetadata(null));
 
-        public event EventHandler? PlayRequested;
-        public event EventHandler? DetailsRequested;
+    public event EventHandler? PlayRequested;
+    public event EventHandler? DetailsRequested;
 
-        private void CoverButton_Click(object sender, RoutedEventArgs e)
-        {
-            ShowActions();
-        }
+    private void CoverButton_Click(object sender, RoutedEventArgs e)
+    {
+        ShowActions();
+    }
 
-        private void CloseButton_Click(object sender, RoutedEventArgs e)
-        {
-            HideActions();
-        }
+    private void CloseButton_Click(object sender, RoutedEventArgs e)
+    {
+        HideActions();
+    }
 
-        private void PlayButton_Click(Object sender, RoutedEventArgs e)
-        {
-            PlayRequested?.Invoke(this, EventArgs.Empty);
-        }
+    private void PlayButton_Click(Object sender, RoutedEventArgs e)
+    {
+        PlayRequested?.Invoke(this, EventArgs.Empty);
+    }
 
-        private void DetailsButton_Click(Object sender, RoutedEventArgs e)
-        {
-            DetailsRequested?.Invoke(this, EventArgs.Empty);
-        }
+    private void DetailsButton_Click(Object sender, RoutedEventArgs e)
+    {
+        DetailsRequested?.Invoke(this, EventArgs.Empty);
+    }
 
-        private void ShowActions()
-        {
-            ActionPanel.IsHitTestVisible = true;
-            VisualStateManager.GoToState(this, "ActionsVisible", true);
-        }
+    private void ShowActions()
+    {
+        ActionPanel.IsHitTestVisible = true;
+        VisualStateManager.GoToState(this, "ActionsVisible", true);
+    }
 
-        private void HideActions()
-        {
-            ActionPanel.IsHitTestVisible = false;
-            VisualStateManager.GoToState(this, "Normal", true);
-        }
+    private void HideActions()
+    {
+        ActionPanel.IsHitTestVisible = false;
+        VisualStateManager.GoToState(this, "Normal", true);
     }
 }

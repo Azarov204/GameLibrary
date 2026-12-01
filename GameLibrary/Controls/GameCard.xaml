@@ -58,7 +58,7 @@
             <Grid>
                 <!-- Fallback game name -->
                 <TextBlock
-                    Text="{x:Bind GameItem.Name}"
+                    Text="{x:Bind GameItem.Name, Mode=OneWay}"
                     HorizontalAlignment="Center"
                     VerticalAlignment="Center"
                     TextAlignment="Center"

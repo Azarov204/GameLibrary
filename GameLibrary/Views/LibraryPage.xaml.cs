@@ -1,6 +1,7 @@
 
 using GameLibrary.Controls;
 using GameLibrary.Models;
+using GameLibrary.Services;
 using GameLibrary.ViewModels;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -35,12 +36,15 @@ public sealed partial class LibraryPage : Page
         }
     }
 
-    private void GameCard_PlayRequested(object sender, EventArgs e)
+    private async void GameCard_PlayRequested(object sender, EventArgs e)
     {
-        if (sender is GameCard card)
+        if (sender is GameCard card && card.GameItem is Game game)
         {
-            System.Diagnostics.Debug.WriteLine(
-                $"Play clicked: {card.GameItem?.Name}");
+            string? error = GameLauncherService.Launch(game);
+            if (error is not null)
+            {
+                await ShowErrorAsync(error, "Unable to launch game");
+            }
         }
     }
 
@@ -111,11 +115,11 @@ public sealed partial class LibraryPage : Page
         ViewModel.Games.Add(game);
     }
 
-    private async Task ShowErrorAsync(string message)
+    private async Task ShowErrorAsync(string message, string title = "Unable to add game")
     {
         var dialog = new ContentDialog
         {
-            Title = "Unable to add game",
+            Title = title,
             Content = message,
             CloseButtonText = "OK",
             XamlRoot = this.XamlRoot
