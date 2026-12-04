@@ -14,7 +14,7 @@ public sealed partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-        var gameService = new FakeGameService();
+        var gameService = new GameService();
         var viewModel = new LibraryViewModel(gameService);
         MainFrame.Navigate(typeof(LibraryPage), viewModel);
 

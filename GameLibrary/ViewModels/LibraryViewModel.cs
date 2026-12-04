@@ -28,17 +28,21 @@ public class LibraryViewModel : ViewModelBase
     public LibraryViewModel(IGameService gameService)
     {
         _gameService = gameService;
-
         LoadGames();
     }
 
     private void LoadGames()
     {
         Games.Clear();
-
         foreach (Game game in _gameService.GetGames())
         {
             Games.Add(game);
         }
+    }
+
+    public void AddGame(Game game)
+    {
+        _gameService.AddGame(game);
+        Games.Add(game);
     }
 }

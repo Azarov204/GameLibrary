@@ -70,15 +70,26 @@ public sealed partial class LibraryPage : Page
 
     private async void AddGameButton_Click(object sender, RoutedEventArgs e)
     {
+        if (ViewModel is not LibraryViewModel viewModel)
+            return;
+
         var game = await AddGameDialog.ShowForAsync(
             LibraryRoot,
-            ViewModel.Games,
+            viewModel.Games,
             App.MainWindow
         );
 
-        if (game != null)
+        if (game == null)
+            return;
+
+        try
         {
-            ViewModel.Games.Add(game);
+            viewModel.AddGame(game);
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine(ex);
+            await ShowErrorAsync("The game could not be saved to the database");
         }
     }
 

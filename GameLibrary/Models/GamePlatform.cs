@@ -2,13 +2,12 @@
 
 public enum GamePlatform
 {
-    Unknown,
-    Steam,
+    EA,
     EpicGames,
     GOG,
-    EaApp,
+    HighSeas,
     Rockstar,
+    Steam,
     UbisoftConnect,
     Xbox,
-    Manual
 }

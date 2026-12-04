@@ -16,7 +16,7 @@ public class FakeGameService : IGameService
                 Name = "Assassin's Creed III",
                 ExecutablePath = @"C:\Program Files (x86)\Steam\steamapps\common\Cookie Clicker\Cookie Clicker.exe",
                 InstallDirectory = @"C:\Games\AssassinsCreed3",
-                Platform = GamePlatform.EaApp,
+                Platform = GamePlatform.EA,
                 Image = "ac3.png",
                 Hero = "ac3_hero.jpg",
                 Description = "Experience the American Revolution as Connor Kenway, an Assassin fighting to protect his people and secure freedom in a world on the brink of change.",
@@ -96,7 +96,7 @@ public class FakeGameService : IGameService
                 Name = "Assassin's Creed",
                 ExecutablePath = @"C:\Games\AssassinsCreed\AssassinsCreed_Dx9.exe",
                 InstallDirectory = @"C:\Games\AssassinsCreed",
-                Platform = GamePlatform.Unknown,
+                Platform = GamePlatform.HighSeas,
                 Image = "ac1.png",
                 Hero = "ac1_hero.jpg",
                 Description = "Play as Altaïr Ibn-La'Ahad, a skilled Assassin tasked with eliminating key targets during the Third Crusade while uncovering a conspiracy that threatens the balance of power.",
@@ -124,5 +124,10 @@ public class FakeGameService : IGameService
             }
         };
 
+    }
+
+    public void AddGame(Game game)
+    {
+        // do nothing
     }
 }
