@@ -10,7 +10,7 @@
     xmlns:controls="using:GameLibrary.Controls"
     mc:Ignorable="d">
 
-    <Grid Background="#312D44">
+    <Grid x:Name="LibraryRoot" Background="#312D44">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="250" />
             <ColumnDefinition Width="*" />

@@ -1,0 +1,90 @@
+<ContentDialog
+    x:Class="GameLibrary.Views.Dialogs.AddGameDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:GameLibrary.Views.Dialogs"
+    Title="Add a game"
+    PrimaryButtonText="Add game"
+    CloseButtonText="Cancel"
+    IsPrimaryButtonEnabled="False"
+    DefaultButton="None"
+    PrimaryButtonClick="Dialog_PrimaryButtonClick"
+    Background="#423D5B"
+    CornerRadius="16"
+    RequestedTheme="Dark">
+
+    <ContentDialog.Resources>
+        <Style TargetType="local:AddGameDialog"
+               BasedOn="{StaticResource DefaultContentDialogStyle}" />
+        <CornerRadius x:Key="OverlayCornerRadius">16</CornerRadius>
+        <SolidColorBrush x:Key="BrowseBackgroundBrush" Color="#312D44" />
+        <SolidColorBrush x:Key="BrowseBorderBrush" Color="#716987" />
+        <SolidColorBrush x:Key="SecondaryTextBrush" Color="#C8C1D9" />
+        <SolidColorBrush x:Key="WarningTextBrush" Color="#FFD18A" />
+        <AcrylicBrush x:Key="DialogBackdropBrush"
+                      TintColor="#171321"
+                      TintOpacity="0.55"
+                      TintLuminosityOpacity="0.5"
+                      FallbackColor="#66000000"
+                      AlwaysUseFallback="False" />
+    </ContentDialog.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="16">
+            <TextBlock Text="Choose a game executable or shortcut from your computer."
+                       TextWrapping="Wrap"
+                       Foreground="{StaticResource SecondaryTextBrush}" />
+
+            <Button x:Name="BrowseButton"
+                    Click="BrowseButton_Click"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Stretch"
+                    Background="{StaticResource BrowseBackgroundBrush}"
+                    BorderBrush="{StaticResource BrowseBorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="12"
+                    Padding="16,20"
+                    AutomationProperties.Name="Browse game files">
+                <StackPanel Spacing="7" HorizontalAlignment="Stretch">
+                    <FontIcon x:Name="BrowseIcon" Glyph="&#xE8B7;" FontSize="26"
+                              HorizontalAlignment="Center" />
+                    <TextBlock x:Name="BrowseTitle" Text="Browse files"
+                               FontSize="16" FontWeight="SemiBold"
+                               TextAlignment="Center" TextWrapping="Wrap" />
+                    <TextBlock x:Name="BrowseSubtitle"
+                               Text="Windows executable (.exe) or shortcut (.lnk)"
+                               FontSize="12" TextAlignment="Center" TextWrapping="Wrap"
+                               Foreground="{StaticResource SecondaryTextBrush}" />
+                </StackPanel>
+            </Button>
+
+            <StackPanel x:Name="GameFields" Spacing="14" Visibility="Collapsed">
+                <TextBox x:Name="GameTitleBox" Header="Game title"
+                         PlaceholderText="Enter the game title"
+                         TextChanged="GameTitleBox_TextChanged" />
+                <ComboBox x:Name="LauncherBox" Header="Launcher"
+                          PlaceholderText="Choose a launcher"
+                          HorizontalAlignment="Stretch"
+                          SelectionChanged="LauncherBox_SelectionChanged" />
+            </StackPanel>
+
+            <Border x:Name="WarningPanel" Visibility="Collapsed"
+                    Background="#39302E" CornerRadius="8" Padding="12">
+                <Grid ColumnSpacing="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <FontIcon Glyph="&#xE7BA;" FontSize="18"
+                              VerticalAlignment="Top"
+                              Foreground="{StaticResource WarningTextBrush}" />
+                    <TextBlock x:Name="WarningText" Grid.Column="1"
+                               TextWrapping="Wrap"
+                               AutomationProperties.LiveSetting="Polite"
+                               Foreground="{StaticResource WarningTextBrush}" />
+                </Grid>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</ContentDialog>
